@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siri Namala — Data & Business Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+
+/* ═══════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:    #f6f1ea;
+  --cream2:   #ede7dc;
+  --white:    #ffffff;
+  --accent:   #a9714f;
+  --accent2:  #c28a68;
+  --dark:     #241f1b;
+  --mid:      #6b5f55;
+  --border:   #ddd5c8;
+  --tag:      #ede7dc;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  height: 58px;
+  background: transparent;
+  transition: background 0.4s, border-bottom 0.4s;
+}
+
+nav.scrolled {
+  background: rgba(246,241,234,0.93);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2.2rem;
+}
+
+.nav-links a {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mid);
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 5% 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle dot-grid background */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* floating decorative ring — sits behind the name, not the stat cards */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 18%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(169, 113, 79, 0.1);
+  animation: spin-slow 30s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 3rem;
+  position: relative;
+}
+
+.hero-left { flex: 1; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.8rem;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+  margin-bottom: 0.4rem;
+}
+
+.hero-name em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-role-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+  height: 2.2rem;
+  overflow: hidden;
+}
+
+.hero-role-prefix {
+  font-size: 1rem;
+  color: var(--mid);
+  font-weight: 300;
+  flex-shrink: 0;
+}
+
+.typewriter {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--accent);
+  border-right: 2px solid var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  animation: blink 0.75s step-end infinite;
+}
+
+@keyframes blink { 50% { border-color: transparent; } }
+
+.hero-desc {
+  font-size: 0.95rem;
+  color: var(--mid);
+  line-height: 1.85;
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+
+.btn-fill {
+  background: var(--accent);
+  color: #fff;
+  border: 1.5px solid var(--accent);
+}
+.btn-fill:hover { background: var(--accent2); border-color: var(--accent2); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--dark);
+  border: 1.5px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* hero right — stat block */
+.hero-right {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1rem;
+  align-self: center;
+}
+
+.hero-stat {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 1.2rem 1.6rem;
+  border-radius: 3px;
+  min-width: 180px;
+  transition: border-color 0.2s;
+}
+
+.hero-stat:hover { border-color: var(--accent); }
+
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 0.72rem;
+  color: var(--mid);
+  margin-top: 0.3rem;
+  letter-spacing: 0.03em;
+}
+
+/* scroll marquee strip */
+.marquee-wrap {
+  position: relative;
+  margin-top: 4rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 0 1.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mid);
+  white-space: nowrap;
+}
+
+.marquee-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* scroll hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 5%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+
+.scroll-hint-line {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+}
+
+/* ═══════════════════════════════════════════
+   SECTION BASE
+═══════════════════════════════════════════ */
+section {
+  padding: 6rem 5%;
+}
+
+.section-alt { background: var(--cream2); }
+
+.section-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--dark);
+  margin-bottom: 3rem;
+}
+
+/* scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ═══════════════════════════════════════════
+   HIGHLIGHTS STRIP
+═══════════════════════════════════════════ */
+.highlights {
+  padding: 3.5rem 5%;
+  background: var(--dark);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.highlight-item {
+  padding: 1.8rem 2rem;
+  border-right: 1px solid rgba(246,241,234,0.08);
+  transition: background 0.25s;
+}
+
+.highlight-item:last-child { border-right: none; }
+
+.highlight-item:hover { background: rgba(169,113,79,0.1); }
+
+.highlight-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--accent2);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.highlight-label {
+  font-size: 0.78rem;
+  color: rgba(246,241,234,0.55);
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 900px) {
+  .highlights { grid-template-columns: repeat(2, 1fr); }
+  .highlight-item { border-bottom: 1px solid rgba(246,241,234,0.08); }
+}
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about-body p {
+  font-size: 0.95rem;
+  color: var(--mid);
+  line-height: 1.95;
+  margin-bottom: 1.1rem;
+}
+
+.about-body p:last-child { margin-bottom: 0; }
+
+.about-sidebar { display: flex; flex-direction: column; gap: 1rem; }
+
+.info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 1.3rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--white);
+}
+
+.info-row-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.info-row-val {
+  font-size: 0.88rem;
+  color: var(--dark);
+  font-weight: 400;
+}
+
+/* ═══════════════════════════════════════════
+   SKILLS
+═══════════════════════════════════════════ */
+.skills-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2.5rem;
+}
+
+.skill-block h4 {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.pill-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.pill {
+  background: var(--white);
+  border: 1px solid var(--border);
+  color: var(--dark);
+  padding: 0.38rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  transition: all 0.2s;
+}
+
+.pill:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* ═══════════════════════════════════════════
+   PROJECTS
+═══════════════════════════════════════════ */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.project-row {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 2rem 2.2rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 2rem;
+  align-items: start;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.project-row:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 32px rgba(169, 113, 79, 0.08);
+}
+
+.project-index {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--border);
+  line-height: 1;
+  width: 3rem;
+  flex-shrink: 0;
+  padding-top: 0.15rem;
+}
+
+.project-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 0.6rem;
+  line-height: 1.3;
+}
+
+.project-body p {
+  font-size: 0.88rem;
+  color: var(--mid);
+  line-height: 1.8;
+  margin-bottom: 1.1rem;
+  max-width: 600px;
+}
+
+.project-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.chip {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: #f5ece5;
+  padding: 0.22rem 0.7rem;
+  border-radius: 2px;
+}
+
+.project-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.action-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mid);
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.action-link:hover { color: var(--accent); border-color: var(--accent); }
+
+.action-link svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+/* ═══════════════════════════════════════════
+   CERTIFICATIONS
+═══════════════════════════════════════════ */
+.cert-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.cert-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1.3rem 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: border-color 0.2s;
+}
+
+.cert-card:hover { border-color: var(--accent); }
+
+.cert-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f5ece5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cert-circle svg { width: 16px; height: 16px; color: var(--accent); }
+
+.cert-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--dark);
+  line-height: 1.4;
+  margin-bottom: 0.25rem;
+}
+
+.cert-by {
+  font-size: 0.75rem;
+  color: var(--mid);
+}
+
+/* ═══════════════════════════════════════════
+   TABLEAU
+═══════════════════════════════════════════ */
+.tableau-feature {
+  max-width: 760px;
+}
+
+.tableau-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.tableau-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 32px rgba(169, 113, 79, 0.09);
+}
+
+.tableau-icon-wrap {
+  width: 64px;
+  height: 64px;
+  background: #f5ece5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.8rem;
+}
+
+.tableau-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.tableau-info p {
+  font-size: 0.88rem;
+  color: var(--mid);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+
+.tableau-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  transition: gap 0.2s;
+}
+
+.tableau-go:hover { gap: 0.7rem; }
+
+/* ═══════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════ */
+.contact-inner {
+  max-width: 680px;
+}
+
+.contact-inner .section-title { margin-bottom: 1rem; }
+
+.contact-inner > p {
+  font-size: 0.95rem;
+  color: var(--mid);
+  line-height: 1.85;
+  margin-bottom: 3rem;
+  max-width: 520px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.contact-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1.3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: border-color 0.2s;
+}
+
+.contact-card:hover { border-color: var(--accent); }
+
+.contact-card-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.contact-card-val {
+  font-size: 0.88rem;
+  color: var(--dark);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.contact-card svg { width: 14px; height: 14px; color: var(--mid); margin-top: 0.3rem; }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background: var(--dark);
+  color: rgba(246,241,234,0.45);
+  text-align: center;
+  padding: 2rem 5%;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+footer strong { color: var(--accent2); font-weight: 400; }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .hero-top { flex-direction: column; }
+  .hero-right { flex-direction: row; flex-wrap: wrap; }
+  .hero-stat { min-width: 140px; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .project-row { grid-template-columns: 1fr; }
+  .project-index { font-size: 1.5rem; }
+  .project-actions { flex-direction: row; }
+  .nav-links { display: none; }
+}
+
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────────────── -->
+<nav id="nav">
+  <span class="nav-logo">Siri Namala</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-top">
+
+    <div class="hero-left">
+      <p class="hero-eyebrow">Turning Raw Data Into Real Decisions</p>
+
+      <h1 class="hero-name">
+        Siri<br />
+        <em>Namala.</em>
+      </h1>
+
+      <div class="hero-role-wrap">
+        <span class="hero-role-prefix">Specializing in</span>
+        <span class="typewriter" id="typewriter"></span>
+      </div>
+
+      <p class="hero-desc">
+        I build end-to-end data solutions — SQL pipelines, Python analysis,
+        Tableau dashboards, and machine learning models — that turn raw data
+        into decisions businesses can act on.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-fill">View Projects</a>
+        <a href="https://www.linkedin.com/in/sirinamala026/" target="_blank" class="btn btn-ghost">View on LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-stat">
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">End-to-End Projects</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">9K+</div>
+        <div class="hero-stat-label">Patient Records Analyzed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-label">ML Models Built</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- scrolling skill marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marquee">
+      <!-- items duplicated in JS for seamless loop -->
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-hint-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ── HIGHLIGHTS STRIP ────────────────────────────────────────── -->
+<div class="highlights">
+  <div class="highlight-item">
+    <div class="highlight-num">3,462</div>
+    <div class="highlight-label">Job postings analyzed to map what employers actually want</div>
+  </div>
+  <div class="highlight-item">
+    <div class="highlight-num">9,216</div>
+    <div class="highlight-label">Patient records processed to cut ED wait times</div>
+  </div>
+  <div class="highlight-item">
+    <div class="highlight-num">18.7%</div>
+    <div class="highlight-label">Loss-order rate surfaced through ML — saving retail margin</div>
+  </div>
+  <div class="highlight-item">
+    <div class="highlight-num">5</div>
+    <div class="highlight-label">ML models benchmarked end-to-end in a single pipeline</div>
+  </div>
+</div>
+
+<!-- ── ABOUT ───────────────────────────────────────────────────── -->
+<section id="about" class="section-alt">
+  <p class="section-label reveal">About</p>
+  <h2 class="section-title reveal reveal-delay-1">Who I am</h2>
+  <div class="about-grid">
+    <div class="about-body reveal reveal-delay-2">
+      <p>
+        I'm a recent graduate with a Master's in Operations &amp; Management
+        Information Systems from Northern Illinois University (May 2026).
+        I specialize in translating complex datasets into clear, actionable
+        insights that business decision-makers can actually use.
+      </p>
+      <p>
+        My work spans healthcare analytics, retail operations, and job market
+        intelligence — each project built end-to-end, from raw data cleaning
+        through SQL querying, Python analysis, and final dashboarding in
+        Tableau or Power BI.
+      </p>
+      <p>
+        I'm actively seeking Data Analyst or Business Analyst roles in the US,
+        ready to contribute from day one.
+      </p>
+    </div>
+    <div class="about-sidebar reveal reveal-delay-3">
+      <div class="info-row">
+        <span class="info-row-label">Education</span>
+        <span class="info-row-val">M.S. Operations &amp; Management Information Systems</span>
+        <span class="info-row-val" style="font-size:0.8rem;color:var(--mid);">Northern Illinois University · May 2026</span>
+      </div>
+      <div class="info-row">
+        <span class="info-row-label">Currently</span>
+        <span class="info-row-val">Open to Work</span>
+        <span class="info-row-val" style="font-size:0.8rem;color:var(--mid);">Data &amp; Business Analyst roles</span>
+      </div>
+      <div class="info-row">
+        <span class="info-row-label">Location</span>
+        <span class="info-row-val">United States</span>
+      </div>
+      <div class="info-row">
+        <span class="info-row-label">Contact</span>
+        <span class="info-row-val">sirinamala.work@gmail.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ──────────────────────────────────────────────────── -->
+<section id="skills">
+  <p class="section-label reveal">Skills</p>
+  <h2 class="section-title reveal reveal-delay-1">What I work with</h2>
+  <div class="skills-layout">
+    <div class="skill-block reveal reveal-delay-1">
+      <h4>Data & Analytics</h4>
+      <div class="pill-group">
+        <span class="pill">SQL</span>
+        <span class="pill">Python</span>
+        <span class="pill">Pandas</span>
+        <span class="pill">NumPy</span>
+        <span class="pill">Matplotlib</span>
+      </div>
+    </div>
+    <div class="skill-block reveal reveal-delay-2">
+      <h4>Visualization</h4>
+      <div class="pill-group">
+        <span class="pill">Tableau</span>
+        <span class="pill">Power BI</span>
+        <span class="pill">Excel</span>
+      </div>
+    </div>
+    <div class="skill-block reveal reveal-delay-3">
+      <h4>Machine Learning</h4>
+      <div class="pill-group">
+        <span class="pill">scikit-learn</span>
+        <span class="pill">Random Forest</span>
+        <span class="pill">KNN</span>
+        <span class="pill">SVR</span>
+        <span class="pill">Neural Networks</span>
+      </div>
+    </div>
+    <div class="skill-block reveal reveal-delay-3">
+      <h4>Business Analysis</h4>
+      <div class="pill-group">
+        <span class="pill">KPI Development</span>
+        <span class="pill">Process Mapping</span>
+        <span class="pill">Root Cause Analysis</span>
+        <span class="pill">Stakeholder Reporting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ────────────────────────────────────────────────── -->
+<section id="projects" class="section-alt">
+  <p class="section-label reveal">Projects</p>
+  <h2 class="section-title reveal reveal-delay-1">Selected work</h2>
+  <div class="projects-list">
+
+    <!-- 01 -->
+    <div class="project-row reveal reveal-delay-1">
+      <div class="project-index">01</div>
+      <div class="project-body">
+        <h3>Analyst Job Market Intelligence Dashboard</h3>
+        <p>
+          Analyzed 3,462 real LinkedIn job postings to surface which skills
+          employers actually demand, where analyst jobs are concentrated, and
+          how salaries vary by experience. Built a full SQL → Python → Tableau
+          pipeline with live dashboards on Tableau Public.
+        </p>
+        <div class="project-chips">
+          <span class="chip">SQL</span>
+          <span class="chip">Python</span>
+          <span class="chip">Tableau</span>
+          <span class="chip">Power BI</span>
+          <span class="chip">SQLite</span>
+        </div>
+      </div>
+      <div class="project-actions">
+        <a href="https://github.com/sirin026/analyst-job-market-intelligence" target="_blank" class="action-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://public.tableau.com/app/profile/siri.namala/vizzes" target="_blank" class="action-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Live Dashboard
+        </a>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="project-row reveal reveal-delay-2">
+      <div class="project-index">02</div>
+      <div class="project-body">
+        <h3>Emergency Department Operational Analysis</h3>
+        <p>
+          Analyzed 9,216 patient encounters to identify bottlenecks in a
+          hospital ED, optimize staffing allocation, and measure how wait times
+          drive patient satisfaction. Delivered three concrete operational
+          recommendations with measurable impact potential.
+        </p>
+        <div class="project-chips">
+          <span class="chip">SQL</span>
+          <span class="chip">Python</span>
+          <span class="chip">Tableau</span>
+          <span class="chip">Healthcare Analytics</span>
+          <span class="chip">SQLite</span>
+        </div>
+      </div>
+      <div class="project-actions">
+        <a href="https://github.com/sirin026/ed-operational-analysis" target="_blank" class="action-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="project-row reveal reveal-delay-3">
+      <div class="project-index">03</div>
+      <div class="project-body">
+        <h3>Retail Profit Prediction — Superstore ML</h3>
+        <p>
+          Built and compared 5 machine learning models to predict retail profit
+          on 9,994 US Superstore orders. Discovered that discounts above 20%
+          are the primary driver of loss orders — representing 18.7% of all
+          transactions — and surfaced the top profit predictors.
+        </p>
+        <div class="project-chips">
+          <span class="chip">Python</span>
+          <span class="chip">scikit-learn</span>
+          <span class="chip">Machine Learning</span>
+          <span class="chip">SQL</span>
+          <span class="chip">Matplotlib</span>
+        </div>
+      </div>
+      <div class="project-actions">
+        <a href="https://github.com/sirin026/retail-profit-prediction" target="_blank" class="action-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS ─────────────────────────────────────────── -->
+<section id="certifications">
+  <p class="section-label reveal">Credentials</p>
+  <h2 class="section-title reveal reveal-delay-1">Certifications</h2>
+  <div class="cert-list">
+
+    <div class="cert-card reveal reveal-delay-1">
+      <div class="cert-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">Google Data Analytics Professional Certificate</div>
+        <div class="cert-by">Google · Coursera</div>
+      </div>
+    </div>
+
+    <div class="cert-card reveal reveal-delay-2">
+      <div class="cert-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">Python for Data Science, AI &amp; Development</div>
+        <div class="cert-by">IBM · Coursera</div>
+      </div>
+    </div>
+
+    <div class="cert-card reveal reveal-delay-1">
+      <div class="cert-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">Data Analytics &amp; Visualization Job Simulation</div>
+        <div class="cert-by">Accenture · Forage</div>
+      </div>
+    </div>
+
+    <div class="cert-card reveal reveal-delay-2">
+      <div class="cert-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">Project Management Job Simulation</div>
+        <div class="cert-by">Accenture · Forage</div>
+      </div>
+    </div>
+
+    <div class="cert-card reveal reveal-delay-3">
+      <div class="cert-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">Agile Methodology Job Simulation</div>
+        <div class="cert-by">Cognizant · Forage</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── TABLEAU ─────────────────────────────────────────────────── -->
+<section class="section-alt">
+  <p class="section-label reveal">Tableau Public</p>
+  <h2 class="section-title reveal reveal-delay-1">Live dashboards</h2>
+  <div class="tableau-feature reveal reveal-delay-2">
+    <a href="https://public.tableau.com/app/profile/siri.namala/vizzes" target="_blank" class="tableau-card" style="display:flex;">
+      <div class="tableau-icon-wrap">📊</div>
+      <div class="tableau-info">
+        <h3>Analyst Job Market Intelligence</h3>
+        <p>
+          5 interactive Tableau sheets — packed bubbles, filled map, treemap,
+          gradient bar chart, and donut chart — published live on Tableau Public.
+          Explore skill demand, state-level hiring trends, and salary benchmarks.
+        </p>
+        <span class="tableau-go">
+          Open on Tableau Public
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ── CONTACT ─────────────────────────────────────────────────── -->
+<section id="contact">
+  <p class="section-label reveal">Contact</p>
+  <div class="contact-inner">
+    <h2 class="section-title reveal reveal-delay-1">Let's connect</h2>
+    <p class="reveal reveal-delay-2">
+      Open to any data, analytics, or business opportunities — analyst roles, operations,
+      strategy, or anything where data drives better decisions.
+      Whether it's a role, a project, or just a conversation — I'd love to connect.
+    </p>
+    <div class="contact-grid reveal reveal-delay-2">
+      <a href="mailto:sirinamala.work@gmail.com" class="contact-card">
+        <span class="contact-card-label">Email</span>
+        <span class="contact-card-val">sirinamala.work@gmail.com</span>
+      </a>
+      <a href="tel:+17799107700" class="contact-card">
+        <span class="contact-card-label">Phone</span>
+        <span class="contact-card-val">+1 (779) 910-7700</span>
+      </a>
+      <a href="https://www.linkedin.com/in/sirinamala026/" target="_blank" class="contact-card">
+        <span class="contact-card-label">LinkedIn</span>
+        <span class="contact-card-val">linkedin.com/in/sirinamala026/</span>
+      </a>
+      <a href="https://github.com/sirin026" target="_blank" class="contact-card">
+        <span class="contact-card-label">GitHub</span>
+        <span class="contact-card-val">github.com/sirin026</span>
+      </a>
+      <a href="https://public.tableau.com/app/profile/siri.namala/vizzes" target="_blank" class="contact-card">
+        <span class="contact-card-label">Tableau Public</span>
+        <span class="contact-card-val">View my dashboards</span>
+      </a>
+    </div>
+    <a href="https://www.linkedin.com/in/sirinamala026/" target="_blank" class="btn btn-fill reveal reveal-delay-3">
+      Connect on LinkedIn
+    </a>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────────────── -->
+<footer>
+  <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:0.88rem; margin-bottom:0.4rem; color:rgba(246,241,234,0.6);">"Every number here tells a story."</p>
+  <p><strong>Siri Namala</strong> &nbsp;·&nbsp; 2026</p>
+</footer>
+
+<!-- ── SCRIPTS ─────────────────────────────────────────────────── -->
+<script>
+// ── Nav scroll style ──────────────────────────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ── Typewriter ────────────────────────────────────────────────────
+const roles = [
+  'Data Analytics',
+  'Business Analysis',
+  'SQL & Python',
+  'Tableau & Power BI',
+  'Machine Learning',
+];
+let ri = 0, ci = 0, deleting = false;
+const tw = document.getElementById('typewriter');
+
+function type() {
+  const word = roles[ri];
+  if (!deleting) {
+    tw.textContent = word.slice(0, ++ci);
+    if (ci === word.length) { deleting = true; setTimeout(type, 1600); return; }
+  } else {
+    tw.textContent = word.slice(0, --ci);
+    if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+  }
+  setTimeout(type, deleting ? 50 : 90);
+}
+type();
+
+// ── Marquee ───────────────────────────────────────────────────────
+const skills = ['SQL','Python','Tableau','Power BI','Excel','Data Analysis',
+  'Machine Learning','Business Analysis','SQLite','Pandas','Matplotlib',
+  'KPI Development','Stakeholder Reporting','Healthcare Analytics','Operations Management'];
+
+const track = document.getElementById('marquee');
+const make = () => skills.map(s =>
+  `<span class="marquee-item"><span class="marquee-dot"></span>${s}</span>`
+).join('');
+track.innerHTML = make() + make(); // duplicate for seamless loop
+
+// ── Scroll reveal ─────────────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Count-up animation for hero stats ────────────────────────────
+function countUp(el, target, suffix, duration) {
+  const start = performance.now();
+  const isDecimal = String(target).includes('.');
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const val = isDecimal
+      ? (eased * target).toFixed(1)
+      : Math.floor(eased * target);
+    el.textContent = val + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+const statNums = document.querySelectorAll('.hero-stat-num');
+const statData = [
+  { target: 3,    suffix: '' },
+  { target: 9000, suffix: '+' },
+  { target: 5,    suffix: '' },
+];
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      const { target, suffix } = statData[Array.from(statNums).indexOf(e.target)];
+      if (target === 9000) {
+        // show as 9K+
+        const el = e.target;
+        const start = performance.now();
+        (function step(now) {
+          const p = Math.min((now - start) / 1200, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(eased * 9) + (p >= 1 ? 'K+' : 'K');
+          if (p < 1) requestAnimationFrame(step);
+        })(start);
+      } else {
+        countUp(e.target, target, suffix, 1200);
+      }
+      statObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+statNums.forEach(el => statObserver.observe(el));
+</script>
+
+</body>
+</html>
